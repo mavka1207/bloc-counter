@@ -49,7 +49,7 @@ class Home extends StatelessWidget {
                   const SizedBox(width: 16),
                   FloatingActionButton(
                     heroTag: 'increment',
-                    onPressed: () => bloc.add(CounterEvent.increment),
+                    onPressed: () => bloc.add(CounterEvent.increment), // this will trigger the CounterBloc to emit a new state based on the event
                     child: const Icon(Icons.add),
                   ),
                 ],
