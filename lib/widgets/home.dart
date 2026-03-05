@@ -8,37 +8,57 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bloc = context.read<CounterBloc>();
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Counter Bloc')),
-      body: Center(
-        child: BlocBuilder<CounterBloc, int>( // listen to the CounterBloc and rebuild when the state changes
-          builder: (context, state) {
-            return Text(
-              '$state',
-              style: Theme.of(context).textTheme.headlineMedium,
-            );
-          },
+      appBar: AppBar(
+        title: const Text('Counter Bloc'),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.fromARGB(255, 231, 220, 246),
+              Color.fromARGB(255, 203, 181, 247),
+            ],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              BlocBuilder<CounterBloc, int>(
+                builder: (context, state) {
+                  return Text(
+                    '$state',
+                    style: Theme.of(context).textTheme.displayMedium,
+                  );
+                },
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  FloatingActionButton(
+                    heroTag: 'decrement',
+                    onPressed: () => bloc.add(CounterEvent.decrement),
+                    child: const Icon(Icons.remove),
+                  ),
+                  const SizedBox(width: 16),
+                  FloatingActionButton(
+                    heroTag: 'increment',
+                    onPressed: () => bloc.add(CounterEvent.increment),
+                    child: const Icon(Icons.add),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
-      floatingActionButton: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          FloatingActionButton(
-            heroTag: 'increment', // unique hero tag for the increment button
-            onPressed: () =>
-                context.read<CounterBloc>().add(CounterEvent.increment), // add the increment event to the CounterBloc when the button is pressed
-            child: const Icon(Icons.add),
-          ),
-          const SizedBox(height: 8),
-          FloatingActionButton(
-            heroTag: 'decrement', // unique hero tag for the decrement button
-            onPressed: () =>
-                context.read<CounterBloc>().add(CounterEvent.decrement), // add the decrement event to the CounterBloc when the button is pressed
-            child: const Icon(Icons.remove),
-          ),
-        ],
-      ),
     );
+
   }
 }
